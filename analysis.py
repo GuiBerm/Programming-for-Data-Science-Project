@@ -133,4 +133,29 @@ if len(bump_data) > 0:
     plt.savefig('q3_host_bump.png', dpi=300)
     plt.close()
 
+
+# ---------------------------------------------------------
+# QUESTION 4: Is there a Jury vs. Televote Bias?
+# ---------------------------------------------------------
+print("Generating Question 4: Jury vs. Televote Bias...")
+
+# Clean columns that were stored as strings
+df_merged['Televote_Points'] = pd.to_numeric(df_merged['Televote_Points'], errors='coerce').fillna(0)
+df_merged['Jury_Points'] = pd.to_numeric(df_merged['Jury_Points'], errors='coerce').fillna(0)
+
+# Calculate Point Differential
+df_merged['Diff'] = df_merged['Jury_Points'] - df_merged['Televote_Points']
+
+# Group by country to see the biggest historical outliers
+bias = df_merged.groupby('Country')['Diff'].mean().sort_values().reset_index()
+top_bias = pd.concat([bias.head(5), bias.tail(5)]) # Top 5 Jury darlings, Top 5 Public favorites
+
+plt.figure(figsize=(10, 6))
+sns.barplot(data=top_bias, x='Diff', y='Country', palette='coolwarm')
+plt.title('Question 4: Jury Darlings vs. Public Favorites')
+plt.xlabel('Avg Point Difference (Jury - Televote)')
+plt.tight_layout()
+plt.savefig('q4_jury_televote.png', dpi=300)
+plt.close()
+
 print("Success! Phase 2 analysis is complete.")

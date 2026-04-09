@@ -1,6 +1,6 @@
 # Eurovision Data Analysis: Bias and Performance Trends
-**Final Project - Programming for Data Science**  
-**Universidad Politécnica de Madrid (ETSI Informáticos)**  
+**Final Project - Programming for Data Science**
+**Universidad Politécnica de Madrid (ETSI Informáticos)**
 **Group ID:** 9
 
 ---
@@ -19,14 +19,15 @@ This project analyzes historical data from the Eurovision Song Contest (2016-202
 1. **The "Death Slot":** Does performing 2nd in the running order actually result in a lower final score?
 2. **The "Big Five" Curse:** Do the auto-qualifying nations (France, Germany, Italy, Spain, UK) perform worse on average because they skip the semi-finals?
 3. **The "Host Country" Bump vs. Curse:** Does hosting the competition give a country a home-field advantage, or do they score lower than their historical average?
+4. **The "Jury vs. Televote" Divide:** Do professional juries and the public evaluate songs differently? We analyze average point differentials to identify "Jury Darlings" vs. "Public Favorites."
 
 ---
 
 ## 📂 File Description
 
 ### Scripts
-*   **`eurovision_scraper.py`**: The Data Collection module (Part 1). Uses Selenium for dynamic wait handling and BeautifulSoup for HTML parsing to scrape eurovisionworld.com.
-*   **`analysis.py`**: The Data Manipulation and Visualization module (Part 2). Loads the raw CSVs, performs data wrangling (mapping, cleaning, merging), and generates the analytical plots.
+*   **`scraper.py`**: The Data Collection module (Part 1). It utilizes Selenium for dynamic navigation, specifically clicking through year-by-year pagination links and handling cookies pop-ups and BeautifulSoup for robust HTML parsing
+*   **`analysis.py`**: The Data Manipulation and Visualization module (Part 2). Loads the raw CSVs, performs data wrangling (mapping, cleaning, merging), feature engineering (creating bias and hosting flags) and generates analytical plots.
 
 ### Datasets (Raw & Cleaned)
 *   `grand_final_results.csv`: Raw final results, total points, and running order.
@@ -38,12 +39,12 @@ This project analyzes historical data from the Eurovision Song Contest (2016-202
 *   `q1_death_slot.png`: Scatter plot with trendline showing average points by running order.
 *   `q2_big_five_curse.png`: Box plot comparing final rank distributions of the Big 5 vs. regular qualifiers.
 *   `q3_host_bump.png`: Grouped bar chart comparing a country's rank when hosting vs. not hosting.
-*   `presentation_slides.pdf`: The slide deck used for the final video presentation.
+*   `q4_jury_televote.png`: Horizontal bar chart showing bias between Jury and Televote points.
 
 ---
 
 ## ⚙️ Dependencies
-To run the scripts in this repository, ensure you have Python 3 installed along with the following packages:
+To run the scripts in this repository, ensure you have Python 3 installed along with the following packages (included in the file requirements.txt):
 *   `pandas`
 *   `matplotlib`
 *   `seaborn`
@@ -52,7 +53,7 @@ To run the scripts in this repository, ensure you have Python 3 installed along 
 *   `numpy`
 
 You can install all dependencies via pip:
-`pip install pandas matplotlib seaborn selenium beautifulsoup4 numpy`
+`pip install -r requirements.txt`
 
 *Note: You must also have Google Chrome and the corresponding ChromeDriver installed for Selenium to launch the browser.*
 
@@ -61,9 +62,15 @@ You can install all dependencies via pip:
 ## 🚀 Execution Instructions
 1. **Data Collection:** Run the scraper to generate the raw CSV files.
    ```bash
-   python3 eurovision_scraper.py
+   python3 scraper.py
    ```
 2. **Data Analysis & Visualization:** Run the analysis script to clean the data and generate the `.png` plots.
    ```bash
    python3 analysis.py
    ```
+---
+
+## 🎥 Video Presentation
+You can watch our 10-minute presentation explaining the web scraping methodology, the data wrangling process, and our final conclusions here:
+
+**Link:** [Work In Progress]
